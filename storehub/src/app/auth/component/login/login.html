@@ -1,0 +1,34 @@
+<div id="container">
+  <mat-card class="card-box">
+    <h1>Login</h1>
+    @if(invalid) {
+     <mat-error style="text-align: center;" class="field-wrapper">Invalid Credentials</mat-error>
+    }
+    <form style="width: 60%;" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-container">
+        <mat-form-field appearance="outline" class="field-wrapper">
+          <mat-label>Email</mat-label>
+          <input type="text" matInput formControlName="email" />
+          @if (loginForm.get('email')?.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+          }
+          @if (loginForm.get('email')?.hasError('email')) {
+            <mat-error>Please enter a valid email</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="field-wrapper">
+          <mat-label>Password</mat-label>
+          <input type="text" matInput formControlName="password" />
+          @if (loginForm.get('password')?.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+          } @else if (loginForm.get('password')?.hasError('minlength')) {
+            <mat-error>Password must contain at least 6 characters</mat-error>
+          }
+        </mat-form-field>
+        <div>
+          <button [disabled]="loginForm.invalid" type="submit" matButton="filled">Submit</button>
+        </div>
+      </div>
+    </form>
+  </mat-card>
+</div>

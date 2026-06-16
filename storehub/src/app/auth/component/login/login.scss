@@ -1,0 +1,22 @@
+#container {
+  background-color: wheats;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  display: flex;
+}
+.card-box {
+  width: 40%;
+  align-items: center;
+  padding: 20px;
+}
+.form-container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+.field-wrapper {
+  width: 100%;
+  margin-bottom: 10px;
+}
